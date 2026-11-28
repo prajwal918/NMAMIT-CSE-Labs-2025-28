@@ -1,70 +1,49 @@
 #include <iostream>
+#include <cstring>
 using namespace std;
-class student
+
+class String
 {
-protected:
-char name[30];
-int age;
-int usn;
-public:
-void getstudent()
-{
-cout<<"Enter name "<<endl;
-cin>>name;
-cout<<"Enter age "<<endl;
-cin>>age;
-cout<<"Enter usn "<<endl;
-cin>>usn;
-}
+    int length;
+    char *name;
+    public:
+        String()
+        {
+        }
+        String(char s[])
+        {
+            length = strlen(s);
+            name = new char[length + 1];
+            strcpy(name, s);
+        }
+        void join(String A, String B)
+        {
+            length = A.length + B.length;
+            name = new char[length + 1];
+            name = strcpy(name, A.name);
+            name = strcat(name, B.name);
+        }
+        void display()
+        {
+            cout << "name:" << name << endl;
+        }
 };
-class medical:public student
-{
-int year;
-public:
-void getmedical()
-{
-cout<<"Enter year"<<endl;
-cin>>year;
-}
-void display()
-{
-cout<<"Medical student details: "<<endl; cout<<"Name: "<<name<<endl; cout<<"Age: "<<age<<endl;
-cout<<"USN: "<<usn<<endl;
-cout<<"Year: "<<year<<endl;
-}
-};
-class engineering:public student {
-int sem;
-char branch[30];
-public:
-void getengineering()
-{
-cout<<"Enter sem"<<endl;
-cin>>sem;
-cout<<"Enter branch"<<endl;
-cin>>branch;
-}
-void display()
-{
-cout<<"Engineering student details: "<<endl;
-cout<<"Name: "<<name<<endl;
-cout<<"Age: "<<age<<endl;
-cout<<"USN: "<<usn<<endl;
-cout<<"Semester: "<<sem<<endl;
-cout<<"Branch: "<<branch<<endl;
-}
-};
+
 int main()
 {
-medical m1;
-cout<<"Enter medical student details"<<endl;
-m1.getstudent();
-m1.getmedical();
-m1.display();
-engineering e1;
-cout<<"Enter engineering student details"<<endl;
-e1.getstudent();
-e1.getengineering();
-e1.display();
-return 0;
+    String S1("Wel");
+    String S2("fare");
+    cout << "S1" << endl;
+    S1.display();
+    cout << "S2" << endl;
+    S2.display();
+    String S3;
+    S3.join(S1, S2);
+    String S4;
+    S4.join(S1, S3);
+    cout << "S3" << endl;
+    S3.display();
+    cout << "S4" << endl;
+    S4.display();
+    return 0;
 }

@@ -1,5 +1,4 @@
 #include <iostream>
-#include <string>
 using namespace std;
 
 class BankAccount
@@ -12,44 +11,44 @@ class BankAccount
     public:
         void read()
         {
-            cout << "Enter name: ";
+            cout << "Enter name:";
             cin >> name;
-            cout << "Enter account number: ";
+            cout << "Enter account number:";
             cin >> accno;
-            cout << "Enter balance: ";
+            cout << "Enter balance:";
             cin >> balance;
         }
-        void put_balance()
+        void total_balance()
         {
-            cout << "Current balance: " << balance << endl;
+            cout << "Current balance:" << balance << endl;
         }
         void deposit()
         {
-            cout << "\nEnter amount to be deposited: ";
+            cout << "\nEnter amount to be deposited:";
             cin >> amt;
             balance = balance + amt;
-            put_balance();
+            total_balance();
         }
         void withdraw()
         {
-            cout << "\nEnter amount to be withdrawn: ";
+            cout << "\nEnter amount to be withdrawn:";
             cin >> amt;
             if (amt > balance)
             {
-                cout << "Insufficient balance\n";
+                cout << "Insufficient balance";
             }
             else
             {
                 balance = balance - amt;
-                put_balance();
+                total_balance();
             }
         }
         void display()
         {
             cout << "\nAccount Details:" << endl;
-            cout << "Name of the depositor: " << name << endl;
-            cout << "Account Number: " << accno << endl;
-            cout << "Balance: " << balance << endl;
+            cout << "Name of the depositor:" << name << endl;
+            cout << "Account Number:" << accno << endl;
+            cout << "Balance:" << balance << endl;
         }
 };
 
@@ -60,5 +59,6 @@ int main()
     b.display();
     b.deposit();
     b.withdraw();
+
     return 0;
 }

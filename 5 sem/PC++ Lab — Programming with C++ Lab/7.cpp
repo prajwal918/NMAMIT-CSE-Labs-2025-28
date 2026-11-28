@@ -1,55 +1,52 @@
 #include <iostream>
-#include<string.h>
 using namespace std;
-class String
+
+class Complex
 {
-int length;
-char *name;
-public:
-String(){}
-String(const char s[])
-{
-length=strlen(s);
-name=new char[length+1];
-strcpy(name,s);
-}
-void join(String A,String B)
-{
-length=A.length+B.length;
-name=new char[length+1];
-name=strcpy(name,A.name);
-name=strcat(name,B.name);
-}
-void display()
-{
-cout<<"name= "<<name<<endl;
-}
+    int real;
+    float imag;
+    public:
+        void read(int r, float i)
+        {
+            real = r;
+            imag = i;
+        }
+        Complex operator + (Complex c)
+        {
+            Complex temp;
+            temp.real = real + c.real;
+            temp.imag = imag + c.imag;
+            return temp;
+        }
+        Complex operator - (Complex c)
+        {
+            Complex temp;
+            temp.real = real - c.real;
+            temp.imag = imag - c.imag;
+            return temp;
+        }
+        void display()
+        {
+            cout << "Real: " << real << endl;
+            cout << "Imaginary:" << imag << endl;
+            cout << real << "+" << imag << "i" << endl;
+        }
 };
+
 int main()
 {
-String s1("wel");
-String s2("fare");
-cout<<"s1: "<<endl;
-s1.display();
-cout<<"s2: "<<endl;
-s2.display();
-String s3;
-s3.join(s1,s2);
-cout<<"s3: "<<endl;
-s3.display();
-String s4("come");
-cout<<"s4: "<<endl;
-s4.display();
-String s5;
-s5.join(s1,s4);
-cout<<"s5: "<<endl;
-s5.display();
-String s6("done");
-cout<<"s6: "<<endl;
-s6.display();
-String s7;
-s7.join(s1,s6);
-cout<<"s7: "<<endl;
-s7.display();
-return 0;
+    Complex c1, c2, c3, c4;
+    c1.read(4, 5.5);
+    c2.read(3, 1.5);
+    cout << "C1" << endl;
+    c1.display();
+    cout << "C2" << endl;
+    c2.display();
+    c3 = c1 + c2;
+    c4 = c1 - c2;
+    cout << "C3 = C1 + C2" << endl;
+    c3.display();
+    cout << "C4 = C1 - C2" << endl;
+    c4.display();
+    return 0;
 }

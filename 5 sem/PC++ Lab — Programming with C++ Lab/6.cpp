@@ -1,55 +1,70 @@
 #include <iostream>
+
 using namespace std;
-class Sample
+
+class Student
 {
-int i;
-char c;
-double d;
-public:
-Sample()
-{
-i=0;
-c='\0';
-d=0.0;
-}
-Sample(int x,char y,double z)
-{
-i=x;
-c=y;
-d=z;
-}
-Sample(Sample &s)
-{
-i=s.i;
-c=s.c;
-d=s.d;
-}
-Sample(int x,double z,char y='s')
-{
-i=x;
-c=y;
-d=z;
-}
-void display()
-{
-cout<<"i= "<<i<<endl;
-cout<<"c= "<<c<<endl;
-cout<<"f= "<<d<<endl;
-}
+    protected: char name[20];
+        int age, usn;
+    public:
+        void getStudent()
+        {
+            cout << "Enter name, age, usn\n";
+            cin >> name >> age >> usn;
+        }
 };
+
+class Medical: public Student
+{
+    int year;
+    public:
+        void getMedical()
+        {
+            cout << "Year:";
+            cin >> year;
+        }
+        void display()
+        {
+            cout << "\n Medical Student details:\n";
+            cout << " Age:" << age;
+            cout << "\nName:" << name;
+            cout << "\nUSN:" << usn;
+            cout << "\nYear:" << year;
+        }
+};
+
+class Engineering: public Student
+{
+    int sem;
+    char branch[3];
+    public:
+        void getEngineering()
+        {
+            cout << "Enter sem, branch:\n";
+            cin >> sem >> branch;
+        }
+        void display()
+        {
+            cout << "\n Engineering Student details:\n";
+            cout << "Name:" << name;
+            cout << "\nAge:" << age;
+            cout << "\nUSN:" << usn;
+            cout << "\nSem:" << sem;
+            cout << "\nBranch:" << branch;
+        }
+};
+
 int main()
 {
-Sample s1;
-cout<<"S1: "<<endl;
-s1.display();
-Sample s2(10,'a',5.6);
-cout<<"S2: "<<endl;
-s2.display();
-Sample s3(30,4.54);
-cout<<"S3: "<<endl;
-s3.display();
-Sample s4(s2);
-cout<<"S4: "<<endl;
-s4.display();
-return 0;
+    Medical m1;
+    Engineering e1;
+    cout << "Enter Medical Student details:\n";
+    m1.getStudent();
+    m1.getMedical();
+    cout << "Enter Engineering Student details:\n";
+    e1.getStudent();
+    e1.getEngineering();
+    m1.display();
+    e1.display();
+    return 0;
 }

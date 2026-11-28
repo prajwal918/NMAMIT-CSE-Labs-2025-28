@@ -1,0 +1,7 @@
+# Compiled binaries, object files, and temporary executables
+*.o
+*.obj
+*.exe
+*.out
+prog
+prog.exe

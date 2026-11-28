@@ -1,48 +1,74 @@
 #include <iostream>
 using namespace std;
-class Complex
+
+class shape
 {
-int real;
-float imag;
-public:
-void read(int r,float i)
-{
-real=r;
-imag=i;
-}
-void display()
-{
-cout<<real<<"+i"<<imag<<endl;
-}
-Complex operator+(Complex c)
-{
-Complex temp;
-temp.real=real+c.real;
-temp.imag=imag+c.imag;
-return temp;
-}
-Complex operator-(Complex c)
-{
-Complex temp;
-temp.real=real-c.real;
-temp.imag=imag-c.imag;
-return temp;
-}
+    public:
+        double x, y;
+        void get_data();
+        virtual void display_area() = 0;
 };
+
+void shape::get_data()
+{
+    cout << "Enter the values: ";
+    cin >> x >> y;
+}
+
+class triangle: public shape
+{
+    public:
+        void display_area();
+};
+
+void triangle::display_area()
+{
+    cout << "The area of the triangle is: " << "\n";
+    cout << 0.5 * x * y << "\n";
+}
+
+class rectangle: public shape
+{
+    public:
+        void display_area();
+};
+
+void rectangle::display_area()
+{
+    cout << "The area of the rectangle is: " << "\n";
+    cout << x * y << "\n";
+}
+
 int main()
 {
-Complex c1,c2,c3,c4;
-c1.read(1,1.4);
-c2.read(3,2.2);
-cout<<"C1: "<<endl;
-c1.display();
-cout<<"C2: "<<endl;
-c2.display();
-c3=c1+c2;
-cout<<"C3:"<<endl;
-c3.display();
-c4=c2-c1;
-cout<<"C4: "<<endl;
-c4.display();
-return 0;
+    int ch;
+    char c;
+    triangle tr;
+    rectangle re;
+    shape *sptr;
+    do
+    {
+        ch = 0;
+        cout << "Enter 1 for area of triangle and 2 for area of rectangle:";
+        cin >> ch;
+        switch (ch)
+        {
+            case 1:
+                sptr = &tr;
+                sptr->get_data();
+                sptr->display_area();
+                break;
+            case 2:
+                sptr = &re;
+                sptr->get_data();
+                sptr->display_area();
+                break;
+            default:
+                cout << "Choice mismatch" << "\n";
+                break;
+        }
+        cout << "Do you want to continue:";
+        cin >> c;
+    } while (c == 'Y' || c == 'y');
+    return 0;
 }
