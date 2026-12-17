@@ -2,6 +2,7 @@ package com.example.demo;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,41 +16,46 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class AppController {
-    @Autowired
-    StaffManager manager;
 
-    @GetMapping("/staff")
-    public List<Staff> listAllStaff() {
-        return manager.getAllStaff();
+    @Autowired
+    MobileManager manager;
+
+    @GetMapping("/mobile")
+    public List<Mobile> listAllMobile() {
+        return manager.getAllMobile();
     }
 
-    @GetMapping("/staff/{id}")
-    public ResponseEntity<Staff> getStaff(@PathVariable Long id) {
+    @GetMapping("/mobile/{id}")
+    public ResponseEntity getMobile(@PathVariable Long id) {
         try {
-            Staff staff = manager.getStaffById(id);
-            return new ResponseEntity<Staff>(staff, HttpStatus.OK);
-        } catch(NoSuchElementException e) {
-            return new ResponseEntity<Staff>(HttpStatus.NOT_FOUND);
+            Mobile mobile = manager.getMobileById(id);
+            return new ResponseEntity<Mobile>(mobile, HttpStatus.OK);
+        }
+        catch(NoSuchElementException e) {
+            return new ResponseEntity<Mobile>(HttpStatus.NOT_FOUND);
         }
     }
 
-    @PostMapping("/staff")
-    public void saveStaff(@RequestBody Staff staff) {
-        manager.saveStaff(staff);
+    @PostMapping("/mobile")
+    public void saveMobile(@RequestBody Mobile mobile) {
+        manager.saveMobile(mobile);
     }
 
-    @PutMapping("/staff")
-    public void updateStaff(@RequestBody Staff staff) {
-        manager.saveStaff(staff);
+    @PutMapping("/mobile")
+    public void updateMobile(@RequestBody Mobile mobile) {
+        manager.saveMobile(mobile);
     }
 
-    @DeleteMapping("/staff/{id}")
-    public ResponseEntity<Staff> deleteStaff (@PathVariable Long id) {
-        if(manager.exists(id)) {
-            manager.deleteStaff(id);
-            return new ResponseEntity<Staff>(HttpStatus.OK);
-        } else {
-            return new ResponseEntity<Staff>(HttpStatus.NOT_FOUND);
+    //Using <Mobile> Template for ResponseEntity is Optional here
+    @DeleteMapping("/mobile/{id}")
+    public ResponseEntity<Mobile> deleteMobile (@PathVariable Long id) {
+        if(manager.exists(id))
+        {
+            manager.deleteMobile(id);
+            return new ResponseEntity<Mobile>(HttpStatus.OK);
+        }
+        else {
+            return new ResponseEntity<Mobile>(HttpStatus.NOT_FOUND);
         }
     }
 }

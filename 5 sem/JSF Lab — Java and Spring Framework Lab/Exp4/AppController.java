@@ -10,12 +10,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class AppController {
+
     @Autowired
-    StaffManager manager;
+    BookManager manager;
 
     @GetMapping("/")
     public String showHomePage(Model model) {
-        model.addAttribute("stafflist", manager.getAllStaff());
+        model.addAttribute("booklist",manager.getAllBook());
         return "index";
     }
 
@@ -25,20 +26,24 @@ public class AppController {
     }
 
     @PostMapping("/save")
-    public String saveStaff(@ModelAttribute Staff staff) {
-        manager.saveStaff(staff);
+    public String saveBook(@ModelAttribute Book book) {
+        manager.saveBook(book);
         return "redirect:/";
     }
 
     @GetMapping("/edit/{id}")
-    public String editStaff(@PathVariable Long id, Model model) {
-        model.addAttribute("staff", manager.getStaffById(id));
+    public String editBook(@PathVariable Long id, Model model) {
+        model.addAttribute("book", manager.getBookById(id));
         return "edit_form";
+
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteStaff(@PathVariable Long id, Model model) {
-        manager.deleteStaff(id);
+    public String deleteBook(@PathVariable Long id, Model model) {
+        manager.deleteBook(id);
         return "redirect:/";
+
     }
+
+
 }

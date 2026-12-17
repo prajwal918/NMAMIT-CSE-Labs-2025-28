@@ -3,10 +3,10 @@ CREATE DATABASE IF NOT EXISTS studentDB;
 USE studentDB;
 
 CREATE TABLE IF NOT EXISTS students (
-    roll_no INT PRIMARY KEY,
-    name    VARCHAR(50),
-    email   VARCHAR(100),
-    age     INT
+  roll_no INT PRIMARY KEY,
+  name VARCHAR(50),
+  email VARCHAR(100),
+  age INT
 );
 
 DESC students;

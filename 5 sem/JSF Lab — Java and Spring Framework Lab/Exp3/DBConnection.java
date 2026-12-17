@@ -7,12 +7,12 @@ import java.sql.SQLException;
 public class DBConnection {
     private static String jdbcURL = "jdbc:mysql://localhost:3306/studentDB";
     private static String jdbcUsername = "root";
-    private static String jdbcPassword = "password";
+    private static String jdbcPassword = "root123";
 
     public static Connection getConnection() {
         Connection connection = null;
         try {
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();

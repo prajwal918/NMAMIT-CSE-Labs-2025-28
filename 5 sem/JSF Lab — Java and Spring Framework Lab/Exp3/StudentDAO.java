@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudentDAO {
+
     public void addStudent(Student student) {
         String sql = "INSERT INTO students (roll_no, name, email, age) VALUES (?, ?, ?, ?)";
         try (Connection connection = DBConnection.getConnection();
